@@ -9,7 +9,6 @@ module Money
 
   # The amount with tax added, rounded to cents.
   def self.with_tax(amount, rate)
-    # Bug: adds the rate instead of multiplying by (1 + rate).
-    (BigDecimal(amount.to_s) + BigDecimal(rate.to_s)).round(2)
+    (BigDecimal(amount.to_s) * (1 + BigDecimal(rate.to_s))).round(2)
   end
 end
